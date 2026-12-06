@@ -880,9 +880,9 @@ code { font: 13px/1.4 ui-monospace, monospace; word-break: break-all; }
 a, button { display: inline-flex; padding: 8px 15px; border: 1px solid #e0d4bf; border-radius: 8px; background: #fffcf5;
             color: #2a231c; font: 500 14px/1.3 inherit; text-decoration: none; cursor: pointer; }
 a:hover, button:hover { border-color: #8b5e34; }
-.primary { background: #2f5a3c; border-color: #2f5a3c; color: #fffcf5; }
+.primary { background: #162b58; border-color: #162b58; color: #fffcf5; }
 #said:empty { display: none; }
-#said { margin: 14px 0 0; color: #2f5a3c; font-weight: 600; }
+#said { margin: 14px 0 0; color: #162b58; font-weight: 600; }
 """
 
 PAGE_JS = """

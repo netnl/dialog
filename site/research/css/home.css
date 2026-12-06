@@ -3,15 +3,15 @@ body[data-view="home"] {
   min-height: 100vh;
   display: flex;
   color: var(--sand);
-  /* Contour lines over a forest-to-earth gradient: terraces seen from above. */
+  /* Contour lines over a night-blue-to-earth gradient: terraces seen from above. */
   background:
-    repeating-radial-gradient(circle at 12% 118%, transparent 0 26px, rgba(231, 237, 219, .055) 26px 27px),
-    repeating-radial-gradient(circle at 96% -14%, transparent 0 34px, rgba(231, 237, 219, .045) 34px 35px),
-    linear-gradient(160deg, #26482f 0%, #1e3b28 52%, #3f2b1a 100%);
+    repeating-radial-gradient(circle at 12% 118%, transparent 0 26px, rgba(243, 237, 225, .055) 26px 27px),
+    repeating-radial-gradient(circle at 96% -14%, transparent 0 34px, rgba(243, 237, 225, .045) 34px 35px),
+    linear-gradient(160deg, #162b58 0%, #0b132d 52%, #4a2e1c 100%);
   background-attachment: fixed;
 }
 .home-main { margin: auto; width: 100%; max-width: 980px; padding: 48px 24px; text-align: center; }
-.home-logo { width: 64px; height: 64px; }
+.home-logo { width: 96px; height: 96px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
 .home-head h1 { margin: 14px 0 8px; font: 600 clamp(44px, 7vw, 76px)/1 var(--display); letter-spacing: -.01em; }
 .home-head p { margin: 0; font-size: 18px; opacity: .8; }
 
@@ -24,8 +24,8 @@ body[data-view="home"] {
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .home-btn:hover, .home-btn:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0, 0, 0, .32); color: var(--ink); }
-.home-btn:focus-visible { outline: 3px solid var(--moss); outline-offset: 3px; }
-.hb-icon { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--leaf); color: var(--forest); }
+.home-btn:focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 3px; }
+.hb-icon { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--mist); color: var(--blue); }
 .hb-icon svg { width: 38px; height: 38px; }
 .hb-text { display: flex; flex-direction: column; gap: 4px; }
 .hb-label { font: 600 30px/1.1 var(--display); color: var(--bark); }
@@ -33,7 +33,7 @@ body[data-view="home"] {
 
 /* Video Plans: the whole first row, laid out sideways like a banner. */
 .home-btn--wide { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 22px; padding: 24px 28px; text-align: left; }
-.home-btn--wide .hb-icon { background: var(--forest); color: var(--leaf); }
+.home-btn--wide .hb-icon { background: var(--blue); color: var(--mist); }
 .home-btn--wide .hb-desc { font-size: 16px; }
 
 .home-stats { min-height: 1.5em; font-size: 14px; opacity: .78; }

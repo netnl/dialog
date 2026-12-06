@@ -4,8 +4,8 @@
 .btn.icon { width: 38px; height: 38px; justify-content: center; padding: 0; font-size: 22px; line-height: 1; }
 
 /* Event status colours, used by chips, the legend and the dialog */
-.ev-confirmed { --ev: var(--forest); }
-.ev-expected { --ev: var(--moss); }
+.ev-confirmed { --ev: var(--blue); }
+.ev-expected { --ev: var(--blue-bright); }
 .ev-unverified { --ev: var(--clay); }
 
 .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
@@ -26,7 +26,7 @@
 .cal-day.out { background: #f8f3ea; }
 .cal-day.out .cal-num { opacity: .45; }
 .cal-num { align-self: flex-start; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 999px; display: grid; place-items: center; font: 600 13.5px var(--sans); color: var(--muted); }
-.cal-day.today .cal-num { background: var(--forest); color: var(--paper); }
+.cal-day.today .cal-num { background: var(--blue); color: var(--paper); }
 
 .ev-chip {
   display: block; width: 100%; padding: 3px 7px; border-radius: 6px; cursor: pointer;
@@ -35,7 +35,7 @@
   border: 1.5px solid var(--ev); background: var(--ev); color: var(--paper);
 }
 .ev-chip small { font-weight: 500; opacity: .85; }
-.ev-chip.ev-expected { background: color-mix(in srgb, var(--ev) 18%, var(--paper)); color: var(--forest-deep); }
+.ev-chip.ev-expected { background: color-mix(in srgb, var(--ev) 18%, var(--paper)); color: var(--blue-deep); }
 .ev-chip.ev-unverified { background: var(--paper); border-style: dashed; color: color-mix(in srgb, var(--ev) 80%, black); }
 .ev-chip.cont { opacity: .55; }
 .ev-chip:hover, .ev-chip:focus-visible { filter: brightness(.95); outline: 2px solid var(--ev); outline-offset: 1px; }
@@ -47,7 +47,7 @@
 .side-list { list-style: none; margin: 6px 0 0; padding: 0; }
 .side-list li + li { border-top: 1px solid var(--line); }
 .side-item { display: block; width: 100%; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; }
-.side-item b { display: block; font: 600 15px/1.3 var(--serif); color: var(--forest-deep); }
+.side-item b { display: block; font: 600 15px/1.3 var(--serif); color: var(--blue-deep); }
 .side-item:hover b { text-decoration: underline; }
 .side-item span { display: block; font-size: 13px; color: var(--muted); }
 .side-empty { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
@@ -57,7 +57,7 @@
   width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0;
   border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
 }
-.ev-dialog::backdrop { background: rgba(30, 40, 28, .45); }
+.ev-dialog::backdrop { background: rgba(11, 19, 45, .45); }
 .evd-head { position: sticky; top: 0; padding: 18px 22px 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .evd-head h2 { margin: 0 34px 2px 0; font: 600 26px/1.15 var(--display); color: var(--bark); }
 .evd-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--sand); cursor: pointer; font-size: 20px; line-height: 1; }

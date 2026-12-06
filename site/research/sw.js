@@ -17,7 +17,7 @@
    only the ones visited. The sealed research is kept when it is opened:
    this worker never goes looking for a sealed file it was not handed. */
 
-const CACHE = "dialog-research-v1";
+const CACHE = "dialog-research-v2";
 const PATIENT = 4000;
 const SCOPE = new URL("./", self.location).pathname; /* …/research/ */
 const FONTS = new URL("../fonts/", self.location).pathname;
@@ -29,7 +29,7 @@ const WARM = [
   "views/press.js", "views/check.js", "views/group.js", "views/print.js",
   "css/base.css", "css/door.css", "css/home.css", "css/article.css", "css/list.css", "css/scout.css",
   "css/map.css", "css/calendar.css", "css/videos.css", "css/print.css",
-  "img/logo.svg", "img/logo-dark.svg",
+  "img/logo.webp", "img/logo-plain.webp", "img/favicon.png",
   "../fonts/fonts.css", "../fonts/Fraunces-normal-latin.woff2", "../fonts/SourceSerif4-normal-latin.woff2",
   "../fonts/SourceSerif4-italic-latin.woff2",
 ];

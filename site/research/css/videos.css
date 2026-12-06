@@ -19,9 +19,9 @@
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .v-card:hover, .v-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--ink); }
-.v-card:focus-visible { outline: 3px solid var(--moss); outline-offset: 2px; }
+.v-card:focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 2px; }
 
-.v-thumb { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; background: var(--leaf); color: var(--forest); }
+.v-thumb { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; background: var(--mist); color: var(--blue); }
 .v-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .v-thumb__mark { width: 30%; max-width: 72px; height: auto; opacity: .55; }
 

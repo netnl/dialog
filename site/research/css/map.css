@@ -6,18 +6,18 @@ body[data-view="map"] > main { flex: 1; min-height: 0; position: relative; }
 
 .map-box {
   position: absolute; inset: 0; overflow: hidden;
-  background: #d5e3e4; font-family: var(--sans);
+  background: #d6dfec; font-family: var(--sans);
   touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
 }
 .map-box.is-dragging { cursor: grabbing; }
-.map-box:focus-visible { outline: 3px solid var(--moss); outline-offset: -3px; }
+.map-box:focus-visible { outline: 3px solid var(--blue-bright); outline-offset: -3px; }
 .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .map-svg path { vector-effect: non-scaling-stroke; fill-rule: evenodd; stroke-linejoin: round; }
 .map-around { fill: #e9e4d8; stroke: #c9bda6; stroke-width: .8; }
 .map-prov { fill: #f8f2e4; stroke: #a8865f; stroke-width: .9; }
-.map-prov.is-researched { fill: #eef1df; }
-.map-prov:hover { fill: #e8edd6; }
-.map-lakes { fill: #d5e3e4; stroke: #8fa9ad; stroke-width: .8; pointer-events: none; }
+.map-prov.is-researched { fill: #f1e2c6; }
+.map-prov:hover { fill: #eedab4; }
+.map-lakes { fill: #d6dfec; stroke: #8f9fbd; stroke-width: .8; pointer-events: none; }
 
 /* Pins: --c is the status colour, --x/--y their place on screen */
 .map-pins { position: absolute; inset: 0; pointer-events: none; }
@@ -47,9 +47,9 @@ body[data-view="map"] > main { flex: 1; min-height: 0; position: relative; }
 .pin.extra { transform: translate(var(--x, -999px), var(--y, -999px)) translate(-5px, -5px); }
 .pin.extra .dot { width: 10px; height: 10px; border-width: 2px; }
 .pin:hover, .pin:focus-visible { z-index: 2000; }
-.pin:hover .label, .pin:focus-visible .label { background: var(--forest-deep); color: var(--paper); }
+.pin:hover .label, .pin:focus-visible .label { background: var(--blue-deep); color: var(--paper); }
 .pin:focus-visible { outline: none; }
-.pin:focus-visible .dot { outline: 3px solid var(--moss); outline-offset: 2px; }
+.pin:focus-visible .dot { outline: 3px solid var(--blue-bright); outline-offset: 2px; }
 
 /* Subgroups appear as you zoom in; umbrella pins step back once their subgroups are clear. */
 .z-low .pin.d1, .z-low .pin.d2, .z-low .pin.d3, .z-mid .pin.d2, .z-mid .pin.d3 { display: none; }
@@ -76,7 +76,7 @@ body[data-view="map"] > main { flex: 1; min-height: 0; position: relative; }
   font: 500 22px/1 var(--sans); cursor: pointer;
 }
 .map-zoom__btn + .map-zoom__btn { border-top: 1px solid var(--line); }
-.map-zoom__btn:hover { background: var(--leaf); }
+.map-zoom__btn:hover { background: var(--mist); }
 
 .legend {
   position: absolute; left: 12px; bottom: 28px; z-index: 2500;

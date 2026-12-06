@@ -24,7 +24,7 @@ export function openResearchGate() {
     title: "Dialog Research",
     label: "The Dialog passcode",
     placeholder: "Passcode",
-    logo: "img/logo.svg",
+    logo: "img/logo.webp",
     home: "../",
     invite: "The Dialog passcode. Entered once on this device, then remembered.",
     stale: "The passcode saved on this device has stopped working: the research has been sealed under a new one.",

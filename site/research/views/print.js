@@ -59,7 +59,7 @@ export function render(main, data, q) {
       save),
     el("div", { class: "sheet" },
       el("header", { class: "print-head" },
-        el("div", { class: "print-brand" }, el("img", { src: "img/logo-dark.svg", alt: "" }), "Danny Dialog · Research notes"),
+        el("div", { class: "print-brand" }, el("img", { src: "img/logo-plain.webp", alt: "" }), "Danny Dialog · Research notes"),
         el("h1", { text: g.name }),
         g.localName && g.localName !== g.name ? el("span", { class: "local", text: g.localName }) : null,
         g.video?.url ? el("p", null, "Notes to the video ", el("b", { text: g.video.title || g.name }), ": ",

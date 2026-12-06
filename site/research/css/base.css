@@ -1,14 +1,16 @@
-/* Dialog Research — the research app's own look, kept (Danny, 2026-11-16):
-   sand and paper, forest green, Fraunces for display and Source Serif 4
+/* Dialog Research — the research app's own look (Danny, 2026-11-16), in the
+   brand's tricolour since 2026-12-06: cream and paper, dark blue, brown, Fraunces for display and Source Serif 4
    for reading (../fonts). A reading room: light only. */
 
 :root {
   color-scheme: only light;
-  --forest: #2f5a3c;
-  --forest-deep: #1e3b28;
-  --moss: #6b8a3e;
-  --leaf: #e7eddb;
-  --leaf-line: #cbd8b6;
+  /* The tricolour (Danny, 2026-12-06): cream, brown and dark blue, the blues
+     taken from his portrait. Green is gone. */
+  --blue: #162b58;
+  --blue-deep: #0b132d;
+  --blue-bright: #2a5cb2;
+  --mist: #e3e8f2;
+  --mist-line: #c5cfe2;
   --bark: #5a3a22;
   --soil: #8b5e34;
   --clay: #b4652f;
@@ -23,8 +25,8 @@
 
   --st-idea: #a39580;
   --st-researching: #c08a2a;
-  --st-ready: #6b8a3e;
-  --st-filmed: #2f5a3c;
+  --st-ready: #2a5cb2;
+  --st-filmed: #162b58;
   --st-published: #5a3a22;
 
   --serif: "Source Serif 4", "Noto Serif", Georgia, serif;
@@ -38,8 +40,8 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--sand); color: var(--ink); font: 16px/1.5 var(--sans); }
-a { color: var(--forest); }
-a:hover { color: var(--forest-deep); }
+a { color: var(--blue); }
+a:hover { color: var(--blue-deep); }
 button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
@@ -48,7 +50,7 @@ button { font: inherit; color: inherit; }
   position: sticky; top: 0; z-index: 1000;
   display: flex; align-items: center; gap: 20px;
   height: 56px; padding: 0 20px;
-  background: var(--forest-deep); color: var(--sand);
+  background: var(--blue-deep); color: var(--sand);
 }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .brand:hover { color: inherit; }
@@ -57,7 +59,7 @@ button { font: inherit; color: inherit; }
 .topnav { display: flex; gap: 4px; margin-left: auto; }
 .topnav a { color: var(--sand); text-decoration: none; padding: 7px 14px; border-radius: 999px; font-weight: 500; opacity: .85; }
 .topnav a:hover { background: rgba(255, 255, 255, .1); opacity: 1; color: var(--sand); }
-.topnav a[aria-current="page"] { background: var(--sand); color: var(--forest-deep); opacity: 1; }
+.topnav a[aria-current="page"] { background: var(--sand); color: var(--blue-deep); opacity: 1; }
 
 .page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 96px; }
 .page-head h1 { font: 600 34px/1.15 var(--display); color: var(--bark); margin: 0 0 6px; }
@@ -71,8 +73,8 @@ button { font: inherit; color: inherit; }
   font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap;
 }
 .btn:hover { border-color: var(--soil); color: var(--ink); }
-.btn.primary { background: var(--forest); border-color: var(--forest); color: var(--paper); }
-.btn.primary:hover { background: var(--forest-deep); color: var(--paper); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.btn.primary:hover { background: var(--blue-deep); color: var(--paper); }
 .btn:disabled { opacity: .6; cursor: progress; }
 
 /* Status chips: --c is the status colour */

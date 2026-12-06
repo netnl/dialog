@@ -40,7 +40,7 @@ export function render(main, data) {
   const coming = upcoming(data).length;
   main.append(
     el("header", { class: "home-head" },
-      el("img", { src: "img/logo.svg", alt: "", class: "home-logo" }),
+      el("img", { src: "img/logo.webp", alt: "", class: "home-logo" }),
       el("h1", { text: "Dialog Research" }),
       el("p", { text: "Danny Dialog's field research on the peoples of Indonesia" })),
     el("nav", { class: "home-buttons", "aria-label": "Views" },
