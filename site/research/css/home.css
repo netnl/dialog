@@ -19,7 +19,7 @@ body[data-view="home"] {
 .home-btn {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
   padding: 36px 20px 30px; border-radius: 18px;
-  background: var(--paper); color: var(--ink); text-decoration: none;
+  background: var(--sand); color: var(--ink); text-decoration: none; /* cream, not white (Danny, 2026-12-06) */
   box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
   transition: transform .15s ease, box-shadow .15s ease;
 }

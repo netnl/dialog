@@ -3,7 +3,7 @@
 The website of [Danny Dialog](https://www.youtube.com/@dannydialog), documentaries about the
 peoples of Indonesia: **https://netnl.github.io/dialog/**
 
-- `site/index.html` is the public page: the channel and its socials, on ceplok bintang batik.
+- `site/index.html` is the public page: the channel and its socials, on his floral batik, tone on tone in browns.
 - `site/research/` is Danny's research app. It is **sealed**: everything it shows arrives as
   encrypted blobs in `site/research/enc/`, opened in the browser with a passcode. This repo
   holds no readable research. The text lives in a separate private repo and is sealed into this

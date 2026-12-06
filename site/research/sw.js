@@ -17,7 +17,7 @@
    only the ones visited. The sealed research is kept when it is opened:
    this worker never goes looking for a sealed file it was not handed. */
 
-const CACHE = "dialog-research-v2";
+const CACHE = "dialog-research-v3";
 const PATIENT = 4000;
 const SCOPE = new URL("./", self.location).pathname; /* …/research/ */
 const FONTS = new URL("../fonts/", self.location).pathname;
