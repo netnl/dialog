@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Dialog Research: the one page of the research end. Every view (home,
+     video plans, map, list, calendar, a group, its print view, the checks)
+     is drawn into it by app.js from one sealed payload, so the passcode is
+     turned into a key once per visit, not once per click. Danny's own:
+     not linked from the public page and kept out of search engines. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="referrer" content="no-referrer">
+<title>Dialog Research</title>
+<meta name="theme-color" content="#1e3b28">
+<link rel="icon" type="image/svg+xml" href="img/logo-dark.svg">
+<link rel="apple-touch-icon" href="img/touch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Research">
+
+<!-- Says nothing about what is researched: the page is sealed, and a
+     preview card is the one part of it a crawler could read. -->
+<meta property="og:title" content="Dialog Research">
+<meta property="og:description" content="Field research notes. Locked.">
+
+<link rel="preload" as="font" type="font/woff2" href="../fonts/Fraunces-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/SourceSerif4-normal-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/door.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/article.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/scout.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/videos.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body data-view="home">
+
+<!-- Painted on the first frame by door.css; app.js lets it go once the
+     payload is open (or the door has to ask). -->
+<div class="splash" data-done="false"><img class="splash__logo" src="img/logo.svg" alt=""></div>
+
+<header class="topbar" hidden>
+  <a class="brand" href="./" data-route><img src="img/logo.svg" alt=""><b>Dialog Research</b></a>
+  <nav class="topnav" aria-label="Views">
+    <a href="./?v=videos" data-route data-tab="videos">Videos</a>
+    <a href="./?v=map" data-route data-tab="map">Map</a>
+    <a href="./?v=list" data-route data-tab="list">List</a>
+    <a href="./?v=calendar" data-route data-tab="calendar">Calendar</a>
+    <a href="./?v=press" data-route data-tab="press">Press</a>
+  </nav>
+</header>
+
+<main id="main"></main>
+
+<dialog id="ev-dialog" class="ev-dialog" aria-labelledby="ev-title"></dialog>
+
+<script src="vendor/marked.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Danny Dialog — the public page.
+
+   Brand brown and green (the research's --bark and --forest), on Danny's
+   ceplok bintang batik (img/batik.svg), recoloured tone on tone so the
+   pattern sits back and the words come forward. Buttons white with green
+   text; YouTube is the big one. */
+
+:root {
+  --brown: #4a2e1c;
+  --brown-deep: #2f1c10;
+  --green: #2f5a3c;
+  --green-deep: #1e3b28;
+  --leaf: #e7eddb;
+  --sand: #f3ede1;
+  --display: "Fraunces", "Source Serif 4", Georgia, serif;
+  --serif: "Source Serif 4", "Noto Serif", Georgia, serif;
+  --sans: "Adwaita Sans", Cantarell, "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--sand);
+  font: 16px/1.5 var(--sans);
+  /* A soft pool of shade behind the words, the batik round it. */
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, rgba(47, 28, 16, .72), rgba(47, 28, 16, 0) 100%),
+    url("../img/batik.svg") center / 120px 120px repeat,
+    var(--brown);
+}
+
+.card {
+  flex: 1;
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 22px 32px;
+  text-align: center;
+}
+
+.logo { width: 84px; height: 84px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
+
+h1 {
+  margin: 18px 0 6px;
+  font: 600 clamp(46px, 13vw, 68px)/1 var(--display);
+  letter-spacing: -.01em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
+}
+
+.tagline {
+  margin: 0;
+  max-width: 22em;
+  text-wrap: balance;
+  font: italic 19px/1.45 var(--serif);
+  color: color-mix(in srgb, var(--sand) 88%, var(--brown));
+}
+
+.links { width: 100%; display: grid; gap: 12px; margin-top: 38px; }
+.links__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 84px;
+  padding: 14px 8px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--green);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(20, 10, 4, .35);
+  transition: transform .15s ease, box-shadow .15s ease, color .15s ease;
+}
+.link b { font-weight: 650; font-size: 15px; letter-spacing: .01em; }
+.link__icon { width: 26px; height: 26px; fill: currentColor; flex: none; }
+
+.link--main { flex-direction: row; gap: 16px; min-height: 92px; padding: 18px 26px; }
+.link--main .link__icon { width: 46px; height: 46px; }
+.link__text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.link--main b { font: 600 25px/1.15 var(--display); letter-spacing: 0; }
+.link--main small { font-size: 14px; color: color-mix(in srgb, var(--green) 70%, #fff); }
+
+.link:hover, .link:focus-visible { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(20, 10, 4, .42); color: var(--green-deep); }
+.link:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.link:active { transform: translateY(0); }
+
+.foot { padding: 0 16px 22px; font-size: 13px; color: color-mix(in srgb, var(--sand) 60%, var(--brown)); }
+
+@media (max-width: 360px) {
+  .links__row { gap: 8px; }
+  .link { min-height: 76px; padding: 12px 4px; }
+  .link b { font-size: 13.5px; }
+  .link--main { padding: 16px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+  .link:hover, .link:focus-visible { transform: none; }
+}

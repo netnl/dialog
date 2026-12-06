@@ -1,0 +1,129 @@
+/* Dialog Research — the research app's own look, kept (Danny, 2026-11-16):
+   sand and paper, forest green, Fraunces for display and Source Serif 4
+   for reading (../fonts). A reading room: light only. */
+
+:root {
+  color-scheme: only light;
+  --forest: #2f5a3c;
+  --forest-deep: #1e3b28;
+  --moss: #6b8a3e;
+  --leaf: #e7eddb;
+  --leaf-line: #cbd8b6;
+  --bark: #5a3a22;
+  --soil: #8b5e34;
+  --clay: #b4652f;
+  --sand: #f3ede1;
+  --sand-deep: #eadfcb;
+  --paper: #fffcf5;
+  --ink: #2a231c;
+  --muted: #6f6455;
+  --line: #e0d4bf;
+  --danger: #a3361f;
+  --warn: #9a6a0c;
+
+  --st-idea: #a39580;
+  --st-researching: #c08a2a;
+  --st-ready: #6b8a3e;
+  --st-filmed: #2f5a3c;
+  --st-published: #5a3a22;
+
+  --serif: "Source Serif 4", "Noto Serif", Georgia, serif;
+  --display: "Fraunces", "Source Serif 4", Georgia, serif;
+  --sans: "Adwaita Sans", Cantarell, "Noto Sans", system-ui, sans-serif;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(60, 40, 20, .08), 0 8px 24px rgba(60, 40, 20, .10);
+}
+
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 16px/1.5 var(--sans); }
+a { color: var(--forest); }
+a:hover { color: var(--forest-deep); }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* Top bar on every view except home and print */
+.topbar {
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; align-items: center; gap: 20px;
+  height: 56px; padding: 0 20px;
+  background: var(--forest-deep); color: var(--sand);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.brand:hover { color: inherit; }
+.brand img { width: 30px; height: 30px; }
+.brand b { font: 600 20px/1 var(--display); letter-spacing: .01em; white-space: nowrap; }
+.topnav { display: flex; gap: 4px; margin-left: auto; }
+.topnav a { color: var(--sand); text-decoration: none; padding: 7px 14px; border-radius: 999px; font-weight: 500; opacity: .85; }
+.topnav a:hover { background: rgba(255, 255, 255, .1); opacity: 1; color: var(--sand); }
+.topnav a[aria-current="page"] { background: var(--sand); color: var(--forest-deep); opacity: 1; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 96px; }
+.page-head h1 { font: 600 34px/1.15 var(--display); color: var(--bark); margin: 0 0 6px; }
+.page-head p { margin: 0; color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); text-decoration: none;
+  font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { border-color: var(--soil); color: var(--ink); }
+.btn.primary { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+.btn.primary:hover { background: var(--forest-deep); color: var(--paper); }
+.btn:disabled { opacity: .6; cursor: progress; }
+
+/* Status chips: --c is the status colour */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; vertical-align: middle;
+  padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  font: 600 12px/1.6 var(--sans);
+  background: color-mix(in srgb, var(--c) 15%, var(--paper));
+  color: color-mix(in srgb, var(--c) 75%, black);
+}
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.st-idea { --c: var(--st-idea); }
+.st-researching { --c: var(--st-researching); }
+.st-ready { --c: var(--st-ready); }
+.st-filmed { --c: var(--st-filmed); }
+.st-published { --c: var(--st-published); }
+
+.muted { color: var(--muted); }
+.local { font-family: var(--serif); font-style: italic; color: var(--muted); }
+
+.notice {
+  padding: 12px 16px; border-radius: var(--radius); background: var(--paper);
+  border: 1px solid var(--line); color: var(--muted);
+}
+.notice.error { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, white); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 3000;
+  padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-size: 14px; box-shadow: var(--shadow);
+}
+
+@media (max-width: 640px) {
+  .topbar { gap: 10px; padding: 0 12px; }
+  .brand b { font-size: 17px; }
+  .topnav a { padding: 6px 10px; }
+  .page { padding: 20px 16px 64px; }
+}
+/* Five tabs and the name need about 560 px, so below 680 the name goes and
+   the logo alone leads home. Hidden from sight only: the link keeps the
+   name for screen readers. */
+@media (max-width: 680px) {
+  .brand b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 440px) {
+  .topbar { padding: 0 10px; gap: 6px; }
+  .topnav { gap: 0; }
+  .topnav a { padding: 6px 7px; font-size: 14.5px; }
+}
+/* The narrowest phones: the tabs scroll sideways rather than wrap. */
+@media (max-width: 360px) {
+  .topnav { overflow-x: auto; scrollbar-width: none; }
+  .topnav a { padding: 6px 6px; font-size: 14px; }
+}

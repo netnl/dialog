@@ -1,0 +1,58 @@
+/* The print view: what viewers get as a PDF. A4, always light, no private material. */
+
+@page {
+  size: A4;
+  margin: 18mm 17mm 20mm;
+  @bottom-left { content: "Danny Dialog · research notes"; font: 8.5pt "Adwaita Sans", Cantarell, sans-serif; color: #6f6455; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt "Adwaita Sans", Cantarell, sans-serif; color: #6f6455; }
+}
+
+body[data-view="print"] { background: var(--sand-deep); }
+.sheet { max-width: 210mm; margin: 22px auto 64px; padding: 18mm 17mm; background: #fff; box-shadow: var(--shadow); }
+
+.print-bar {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding: 10px 20px; background: var(--forest-deep); color: var(--sand); font-size: 14px;
+}
+.print-bar b { font: 600 17px var(--display); }
+.print-bar .warn { padding: 2px 10px; border-radius: 999px; background: #f1dfb8; color: var(--warn); font-weight: 600; font-size: 13px; }
+.print-bar .ok { opacity: .8; }
+.print-bar .spacer { flex: 1; }
+.print-bar .btn { border-color: transparent; }
+.print-bar .hint { font-size: 13px; opacity: .75; }
+
+.print-head { margin-bottom: 8mm; padding-bottom: 5mm; border-bottom: 1.5px solid var(--forest); }
+.print-brand { display: flex; align-items: center; gap: 8px; font: 700 10pt var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--forest); }
+.print-brand img { width: 22px; height: 22px; }
+.print-head h1 { margin: 4mm 0 1mm; font: 600 30pt/1.05 var(--display); color: var(--bark); }
+.print-head .local { font-size: 14pt; }
+.print-head p { margin: 2mm 0 0; font: 10pt/1.45 var(--sans); color: var(--muted); }
+.print-head a { color: var(--forest); }
+
+.sheet .wiki { font-size: 11pt; line-height: 1.55; }
+.sheet .wiki h2 { margin: 7mm 0 3mm; font-size: 16pt; break-after: avoid; }
+.sheet .wiki h3 { font-size: 12.5pt; break-after: avoid; }
+.sheet .infobox { width: 64mm; margin: 0 0 5mm 7mm; font-size: 9pt; break-inside: avoid; }
+.sheet .ib-title { font-size: 13pt; padding: 2.5mm 3mm; }
+.sheet .subgroup-names { font-size: 11pt; }
+.sheet .event, .sheet .phrases tr, .sheet .refs li { break-inside: avoid; }
+.sheet .event { padding: 3mm 4mm; }
+.sheet .phrases { font-size: 9.5pt; }
+.sheet .refs { font-size: 9.5pt; }
+.sheet .refs a { color: var(--forest); word-break: break-all; }
+.sheet .gallery { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+.sheet .photo { break-inside: avoid; }
+.sheet .photo figcaption { font-size: 9pt; }
+.sheet .photo-credit { font-size: 8pt; }
+.sheet sup.cite a { color: var(--forest); }
+.print-foot { margin-top: 9mm; padding-top: 3mm; border-top: 1px solid var(--line); font: 9pt/1.5 var(--sans); color: var(--muted); }
+
+@media print {
+  body[data-view="print"] { background: #fff; }
+  .print-bar { display: none; }
+  .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  a { text-decoration: none; }
+}
+@media (max-width: 700px) {
+  .sheet { margin: 0; padding: 20px 16px; box-shadow: none; }
+}

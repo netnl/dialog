@@ -1,0 +1,6 @@
+# The Dialog passcode. Never committed: this repo is PUBLIC.
+.dev.vars
+.env
+__pycache__/
+*.pyc
+scripts/.cache/

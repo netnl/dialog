@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Ceplok bintang, one repeat of Danny's ceplok-bintang.svg (2026-12-06),
+       recoloured tone on tone in the brand brown so it sits back: every
+       colour is a few steps of hue and lightness from the ground. Seamless:
+       the edge dots and the corner diamonds are drawn on all four sides. -->
+  <rect width="120" height="120" fill="#4a2e1c"/>
+  <path d="M0 0H120M0 120H120M0 0V120M120 0V120" stroke="#5a3a23" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <path d="M60 20L66.51 44.29L88.28 31.72L75.71 53.49L100 60L75.71 66.51L88.28 88.28L66.51 75.71L60 100L53.49 75.71L31.72 88.28L44.29 66.51L20 60L44.29 53.49L31.72 31.72L53.49 44.29Z" fill="#53301d" stroke="#3d2516" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="14" fill="#5c3c22" stroke="#3d2516" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="5" fill="#3d2516"/>
+  <g fill="#5c3c22" stroke="#3d2516" stroke-width="2">
+    <rect x="-8" y="-8" width="16" height="16" transform="rotate(45 0 0)"/>
+    <rect x="112" y="-8" width="16" height="16" transform="rotate(45 120 0)"/>
+    <rect x="-8" y="112" width="16" height="16" transform="rotate(45 0 120)"/>
+    <rect x="112" y="112" width="16" height="16" transform="rotate(45 120 120)"/>
+  </g>
+</svg>

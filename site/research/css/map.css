@@ -1,0 +1,106 @@
+/* Dialog Research — the map view: provinces drawn from map-data.js, pins in the
+   research app's style over them. */
+
+body[data-view="map"] { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body[data-view="map"] > main { flex: 1; min-height: 0; position: relative; }
+
+.map-box {
+  position: absolute; inset: 0; overflow: hidden;
+  background: #d5e3e4; font-family: var(--sans);
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.map-box.is-dragging { cursor: grabbing; }
+.map-box:focus-visible { outline: 3px solid var(--moss); outline-offset: -3px; }
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map-svg path { vector-effect: non-scaling-stroke; fill-rule: evenodd; stroke-linejoin: round; }
+.map-around { fill: #e9e4d8; stroke: #c9bda6; stroke-width: .8; }
+.map-prov { fill: #f8f2e4; stroke: #a8865f; stroke-width: .9; }
+.map-prov.is-researched { fill: #eef1df; }
+.map-prov:hover { fill: #e8edd6; }
+.map-lakes { fill: #d5e3e4; stroke: #8fa9ad; stroke-width: .8; pointer-events: none; }
+
+/* Pins: --c is the status colour, --x/--y their place on screen */
+.map-pins { position: absolute; inset: 0; pointer-events: none; }
+.pin {
+  position: absolute; left: 0; top: 0; z-index: calc(var(--z, 0) + 100);
+  display: flex; align-items: center; gap: 6px;
+  transform: translate(var(--x, -999px), var(--y, -999px)) translate(-8px, -8px);
+  white-space: nowrap; cursor: pointer; text-decoration: none; pointer-events: none;
+}
+/* Only the dot and a shown label take clicks: a label that gave way must not cover its neighbours. */
+.pin .dot, .pin .label { pointer-events: auto; }
+.pin .dot {
+  flex: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--c); border: 2.5px solid var(--paper);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+}
+.pin .label {
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(255, 252, 245, .95); color: var(--ink);
+  font: 600 13px/1.2 var(--sans);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+.pin .label small { margin-left: 4px; font: 600 11px var(--sans); opacity: .7; }
+.pin.top { transform: translate(var(--x, -999px), var(--y, -999px)) translate(-10px, -10px); }
+.pin.top .dot { width: 20px; height: 20px; }
+.pin.top .label { padding: 4px 11px; background: var(--bark); color: var(--paper); font: 600 15px/1.2 var(--display); }
+.pin.extra { transform: translate(var(--x, -999px), var(--y, -999px)) translate(-5px, -5px); }
+.pin.extra .dot { width: 10px; height: 10px; border-width: 2px; }
+.pin:hover, .pin:focus-visible { z-index: 2000; }
+.pin:hover .label, .pin:focus-visible .label { background: var(--forest-deep); color: var(--paper); }
+.pin:focus-visible { outline: none; }
+.pin:focus-visible .dot { outline: 3px solid var(--moss); outline-offset: 2px; }
+
+/* Subgroups appear as you zoom in; umbrella pins step back once their subgroups are clear. */
+.z-low .pin.d1, .z-low .pin.d2, .z-low .pin.d3, .z-mid .pin.d2, .z-mid .pin.d3 { display: none; }
+.map-box:not(.z-low) .pin.parent { opacity: .7; }
+.z-high .pin.parent { opacity: .35; }
+.map-box .pin.parent:hover { opacity: 1; }
+
+.pin-tip {
+  position: absolute; left: var(--x, 0); top: var(--y, 0); z-index: 3000;
+  max-width: 300px; padding: 8px 11px; border-radius: 8px;
+  background: var(--paper); box-shadow: var(--shadow); pointer-events: none;
+  font: 13px/1.45 var(--sans); color: var(--ink);
+}
+.pin-tip b { font-size: 14px; }
+.pin-tip .tip-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 3px 0; }
+.pin-tip p { margin: 4px 0 0; color: var(--muted); }
+
+.map-zoom {
+  position: absolute; top: 12px; right: 12px; z-index: 2500;
+  display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+}
+.map-zoom__btn {
+  width: 38px; height: 38px; border: 0; background: rgba(255, 252, 245, .96); color: var(--ink);
+  font: 500 22px/1 var(--sans); cursor: pointer;
+}
+.map-zoom__btn + .map-zoom__btn { border-top: 1px solid var(--line); }
+.map-zoom__btn:hover { background: var(--leaf); }
+
+.legend {
+  position: absolute; left: 12px; bottom: 28px; z-index: 2500;
+  padding: 10px 12px; border-radius: 10px;
+  background: rgba(255, 252, 245, .96); box-shadow: var(--shadow);
+  font: 13px/1.5 var(--sans); color: var(--ink); cursor: default;
+}
+.legend b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.legend ul { list-style: none; margin: 0; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend li::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--c); border: 2px solid var(--paper); box-shadow: 0 0 0 1px rgba(0, 0, 0, .2); }
+.legend .hint { margin: 6px 0 0; max-width: 190px; color: var(--muted); font-size: 12px; }
+
+.map-credit {
+  position: absolute; right: 0; bottom: 0; z-index: 2500; margin: 0;
+  max-width: calc(100% - 12px); padding: 2px 8px; border-top-left-radius: 6px;
+  background: rgba(255, 252, 245, .8); color: var(--muted); font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .legend { bottom: 40px; padding: 8px 10px; font-size: 12px; }
+  .legend .hint { display: none; }
+}
+
+/* A label that would cover another pin gives way (map.js declutter); hover brings it back. */
+.pin.no-label .label { visibility: hidden; }
+.pin.no-label:hover .label, .pin.no-label:focus-visible .label { visibility: visible; }

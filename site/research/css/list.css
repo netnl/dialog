@@ -1,0 +1,49 @@
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 22px 0 6px; }
+.search {
+  flex: 1 1 220px; max-width: 340px; padding: 9px 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  font: inherit; color: var(--ink);
+}
+.search:focus { outline: 2px solid var(--moss); outline-offset: 1px; }
+.region-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.region-jump a {
+  padding: 4px 12px; border-radius: 999px; background: var(--sand-deep);
+  color: var(--bark); text-decoration: none; font-size: 14px; font-weight: 500;
+}
+.region-jump a:hover { background: var(--leaf); color: var(--forest-deep); }
+.region-jump a.none { opacity: .55; }
+.region-jump small { margin-left: 4px; opacity: .7; }
+
+.region { margin-top: 40px; scroll-margin-top: 72px; }
+.region > h2 {
+  display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px;
+  font: 600 30px/1.2 var(--display); color: var(--bark);
+}
+.region > h2 small { font: 500 15px var(--sans); color: var(--muted); }
+
+.provinces { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+.province { padding: 16px 18px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.province h3 { margin: 0 0 8px; font: 700 13px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--soil); }
+.province h3 span { margin-left: 6px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { margin: 2px 0 0 7px; padding-left: 16px; border-left: 1.5px solid var(--leaf-line); }
+.tree li { padding: 5px 0; }
+.g-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.g-name { font: 600 18px/1.3 var(--serif); color: var(--forest-deep); text-decoration: none; }
+.g-name:hover { text-decoration: underline; }
+.tree ul .g-name { font-size: 16.5px; }
+.g-kind { font-size: 12.5px; color: var(--muted); }
+.g-sum { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.g-hit .g-name { background: var(--leaf); border-radius: 4px; padding: 0 3px; }
+/* An umbrella shown only because one of its subgroups lives in this province */
+.g-context > .g-row .g-name { font: 600 14px/1.3 var(--sans); color: var(--muted); }
+.g-context > .g-row::after { content: "via subgroup"; font-size: 12px; color: var(--muted); opacity: .8; }
+
+.empty-provs { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.empty-provs b { font-weight: 600; }
+.nothing { margin-top: 28px; }
+
+@media (max-width: 640px) {
+  .provinces { grid-template-columns: 1fr; }
+}
